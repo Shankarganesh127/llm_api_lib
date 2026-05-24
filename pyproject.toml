@@ -1,0 +1,24 @@
+[project]
+name = "llm-api"
+version = "0.1.0"
+description = "Compact reusable multi-provider LLM client library"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+	"botocore>=1.43.14",
+	"litellm>=1.72.0",
+	"python-dotenv>=1.2.0",
+]
+
+[project.scripts]
+llm-api = "llm_api_lib.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+package = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["llm_api_lib"]
